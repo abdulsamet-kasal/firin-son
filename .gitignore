@@ -1,0 +1,36 @@
+# Yerel ayarlar ve anahtarlar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+.npmrc
+
+# Siparişler, yedekler ve raporlar
+*.db
+*.db.*
+*.db-*
+*.sqlite*
+yedekler/
+sunum-verisi/
+*.csv
+*.pdf
+*.bak
+*.zip
+
+# WhatsApp oturumu ve tarayıcı önbelleği
+.wwebjs_auth/
+.wwebjs_cache/
+.puppeteer/
+
+# Bağımlılıklar ve yerel çalışma dosyaları
+node_modules/
+*.log
+coverage/
+.vscode/
+.idea/
+.codex/
+.DS_Store
+Thumbs.db
+desktop.ini

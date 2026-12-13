@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🔥 Emanet Lahmacun & Pide Takip Sistemi</title>
+  <meta name="description" content="Fırın sipariş takip ve WhatsApp bildirim sistemi" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1a1a1a" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔥</text></svg>" />
+  <link rel="stylesheet" href="/stil.css" />
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #1a1a1a; }
+    ::-webkit-scrollbar-thumb { background: #4f4f4f; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #6d6d6d; }
+
+    @keyframes firePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(240,147,51,0.4); }
+      50% { box-shadow: 0 0 0 8px rgba(240,147,51,0); }
+    }
+    .fire-pulse { animation: firePulse 2s ease-in-out infinite; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .slide-in { animation: slideIn 0.4s ease-out; }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: scale(1); }
+      to { opacity: 0; transform: scale(0.95); }
+    }
+    .fade-out { animation: fadeOut 0.3s ease-in forwards; }
+
+    .glow-text { text-shadow: 0 0 20px rgba(240,147,51,0.5), 0 0 40px rgba(240,147,51,0.2); }
+    .btn-press:active { transform: scale(0.96); }
+
+    .toast-enter { animation: toastIn 0.4s ease-out; }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(100px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .tab-active { position: relative; }
+    .tab-active::after {
+      content: ''; position: absolute; bottom: -2px; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, #f09333, #ec7a12); border-radius: 3px;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button { height: 40px; width: 30px; }
+
+    @keyframes overlayFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes overlayFadeOut { from { opacity: 1; } to { opacity: 0; } }
+    .overlay-enter { animation: overlayFadeIn 0.4s ease-out; }
+    .overlay-exit { animation: overlayFadeOut 0.3s ease-in forwards; }
+
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    .scale-in { animation: scaleIn 0.5s ease-out; }
+
+    @keyframes livePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+    .live-pulse { animation: livePulse 1.5s ease-in-out infinite; }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .animate-spin { animation: spin 1s linear infinite; }
+
+    /* Bildirimler ödeme ve menü tıklamalarını engellemesin. */
+    #toast-container { pointer-events: none; }
+    #toast-container a, #toast-container button { pointer-events: auto; }
+    /* QR glow */
+    @keyframes qrGlow {
+      0%, 100% { box-shadow: 0 0 20px rgba(37,211,102,0.2); }
+      50% { box-shadow: 0 0 40px rgba(37,211,102,0.4); }
+    }
+    .qr-glow { animation: qrGlow 2s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-dark-950 text-gray-100 min-h-screen">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-3"></div>
+
+  <!-- ekran: giris -->
+  <!-- ekran: ust-menu -->
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 py-6">
+
+  <!-- ekran: siparis -->
+  <!-- ekran: rapor -->
+  <!-- ekran: stok -->
+  <!-- ekran: kasa -->
+  <!-- ekran: karlilik -->
+  </main>
+
+  <footer class="border-t border-dark-700/30 mt-12 py-4">
+    <p class="text-center text-dark-600 text-sm">🔥 Emanet Lahmacun & Pide Takip Sistemi &mdash; Lokal Sistem &copy; 2026</p>
+  </footer>
+
+  <!-- ekran: ayarlar -->
+  <!-- ekran: stok-pencereleri -->
+  <script src="pdf/pdfmake.min.js"></script>
+  <script src="pdf/vfs_fonts.js"></script>
+  <!-- Frontend modülleri: klasik <script> olarak, paylaşılan global kapsamda ve
+       orijinal app.js ile aynı sırada yüklenir (davranış birebir korunur). -->
+  <script src="js/01-durum.js"></script>
+  <script src="js/02-kimlik.js"></script>
+  <script src="js/03-whatsapp.js"></script>
+  <script src="js/04-ayarlar.js"></script>
+  <script src="js/05-oturum.js"></script>
+  <script src="js/06-form.js"></script>
+  <script src="js/07-siparisler.js"></script>
+  <script src="js/08-raporlar.js"></script>
+  <script src="js/09-yardimcilar.js"></script>
+  <script src="js/10-stok.js"></script>
+  <script src="js/11-recete.js"></script>
+  <script src="js/12-kasa.js"></script>
+  <script src="js/13-karlilik.js"></script>
+  <script src="js/14-disa-aktar.js"></script>
+  <script src="js/15-yonetim.js"></script>
+  <script src="js/16-bildirim.js"></script>
+  <script src="js/17-baslangic.js"></script>
+</body>
+</html>

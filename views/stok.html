@@ -1,0 +1,77 @@
+<!-- Bu ekranın davranışı public/js içinde → 10-stok -->
+    <!-- ═══ STOK TAB ═══ -->
+    <div id="panel-stok" class="hidden">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-sky-500/10 rounded-xl flex items-center justify-center text-xl">📦</div>
+          <div>
+            <h2 class="text-xl font-bold text-gray-100">Stok Takip</h2>
+            <p id="stok-alt-baslik" class="text-dark-400 text-sm">Malzemeler, reçeteler ve kritik seviye uyarıları</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-stok-kapat" onclick="stokTakibiniKapat()"
+            class="btn-press px-3 py-2 bg-dark-800 hover:bg-red-600/20 border border-dark-700/50 hover:border-red-500/40 text-dark-300 hover:text-red-300 text-xs font-semibold rounded-xl transition-all"
+            title="Stok takibini kapat (kayıtlarınız silinmez)">⏸️ Stok takibini kapat</button>
+          <button onclick="stokYukle()" class="text-dark-400 hover:text-fire-400 transition-colors p-2 rounded-lg hover:bg-dark-800" title="Yenile">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Stok takibi KAPALI iken gösterilir -->
+      <div id="stok-kapali" class="hidden">
+        <div class="bg-dark-900/80 rounded-2xl border border-amber-500/30 p-8 text-center max-w-2xl mx-auto">
+          <div class="text-5xl mb-4">📦</div>
+          <h3 class="text-xl font-bold text-gray-100 mb-2">Stok takibi kapalı</h3>
+          <p class="text-dark-400 text-sm mb-1">Şu an stok/reçete modülü devre dışı. Bu durumda:</p>
+          <ul class="text-dark-400 text-sm text-left inline-block mb-6 space-y-1">
+            <li>• Sipariş tamamlanınca <b class="text-gray-300">malzeme düşümü yapılmaz</b></li>
+            <li>• <b class="text-gray-300">Kritik stok WhatsApp uyarısı</b> gönderilmez</li>
+            <li>• Kârlılık raporunda maliyet <b class="text-gray-300">0</b> kabul edilir</li>
+          </ul>
+          <p class="text-dark-500 text-xs mb-6">Mevcut stok, reçete ve hareket kayıtlarınız <b>silinmez</b>; tekrar açtığınızda kaldığınız yerden devam eder.</p>
+          <button id="btn-stok-ac" onclick="stokTakibiniAc()"
+            class="btn-press px-6 py-3 bg-gradient-to-r from-fire-600 to-fire-700 hover:from-fire-500 hover:to-fire-600 text-white font-bold rounded-xl shadow-lg shadow-fire-600/25 transition-all">
+            ▶️ Stok Takibini Aç
+          </button>
+        </div>
+      </div>
+
+      <div id="stok-icerik">
+
+      <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-5 mb-6">
+        <h3 class="text-lg font-bold text-gray-100 mb-4 flex items-center gap-2">➕ Yeni Malzeme Ekle</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3">
+          <input id="stok-yeni-ad" type="text" maxlength="50" placeholder="Malzeme (un, maya, kıyma...)"
+            class="col-span-2 md:col-span-1 px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+          <input id="stok-yeni-birim" type="text" maxlength="15" value="kg" placeholder="Birim"
+            class="px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+          <input id="stok-yeni-miktar" type="number" min="0" step="0.01" placeholder="Başlangıç miktarı"
+            class="px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+          <input id="stok-yeni-kritik" type="number" min="0" step="0.01" placeholder="Kritik seviye"
+            class="px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+          <input id="stok-yeni-maliyet" type="number" min="0" step="0.01" placeholder="Alış fiyatı (₺/birim)"
+            class="px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+          <input id="stok-yeni-tedarikci" type="text" maxlength="60" placeholder="Tedarikçi"
+            class="px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+          <button onclick="stokEkle()" class="btn-press px-4 py-2.5 bg-fire-600 hover:bg-fire-500 text-white font-bold rounded-xl transition-all">Ekle</button>
+        </div>
+      </div>
+
+      <div id="stok-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 mb-8"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-6">
+          <h3 class="text-lg font-bold text-gray-100 mb-2 flex items-center gap-2"><span>🍽️</span> Reçeteler</h3>
+          <p class="text-dark-500 text-xs mb-4">Bir ürün fırından çıktığında reçetesindeki malzemeler stoktan otomatik düşer.</p>
+          <div id="recete-list" class="space-y-2 max-h-96 overflow-y-auto pr-2"></div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-6">
+          <h3 class="text-lg font-bold text-gray-100 mb-4 flex items-center gap-2"><span>🕒</span> Son Stok Hareketleri</h3>
+          <div id="stok-hareket-list" class="space-y-2 max-h-96 overflow-y-auto pr-2"></div>
+        </div>
+      </div>
+      </div><!-- /stok-icerik -->
+    </div>
+

@@ -1,0 +1,133 @@
+<!-- Bu ekranın davranışı public/js içinde → 04-ayarlar, 15-yonetim -->
+  <!-- ═══ AYARLAR MODALI ═══ -->
+  <div id="settings-modal" class="hidden fixed inset-0 z-[55] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+    <div class="bg-dark-900 rounded-2xl border border-dark-700/50 w-full max-w-lg max-h-[90vh] overflow-y-auto scale-in">
+      <div class="flex items-center justify-between p-5 border-b border-dark-700/40 sticky top-0 bg-dark-900 z-10">
+        <h2 class="text-xl font-bold text-gray-100 flex items-center gap-2">⚙️ Ayarlar</h2>
+        <button onclick="ayarModalKapat()" class="text-dark-400 hover:text-red-400 p-1.5 rounded-lg hover:bg-dark-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-6">
+        <div class="bg-fire-500/5 border border-fire-500/15 rounded-xl p-3.5">
+          <p class="text-dark-300 text-sm font-semibold">💰 Ürün Bazlı Fiyatlandırma</p>
+          <p class="text-dark-500 text-xs mt-1">Her ürünün birim fiyatını (hamur + işçilik) aşağıdaki satırlardan ayrı ayrı ayarlayın. Sipariş, tamamlandığı andaki fiyatla hesaplanır ve raporlara öyle işlenir.</p>
+        </div>
+
+        <div class="bg-sky-500/5 border border-sky-500/20 rounded-xl p-3.5">
+          <label class="flex items-start gap-3 cursor-pointer">
+            <input id="ayar-stok-aktif" type="checkbox" class="w-5 h-5 mt-0.5 accent-fire-500 flex-shrink-0" />
+            <span>
+              <span class="block text-dark-200 text-sm font-semibold">📦 Stok takibi aktif</span>
+              <span class="block text-dark-500 text-xs mt-0.5">Kapatırsanız Stok/Reçete modülü gizlenir; sipariş tamamlanırken malzeme düşümü ve kritik stok uyarısı yapılmaz, kârlılıkta maliyet 0 kabul edilir. Mevcut kayıtlarınız silinmez.</span>
+            </span>
+          </label>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-sm font-semibold text-dark-300">Ürünler</label>
+            <button type="button" onclick="ayarUrunSatiriEkle('','')"
+              class="btn-press px-3 py-1.5 bg-dark-700 hover:bg-dark-600 text-gray-200 text-xs font-semibold rounded-lg transition-all">
+              + Ürün Ekle
+            </button>
+          </div>
+          <div id="ayar-urunler-list" class="space-y-2"></div>
+          <p class="text-dark-500 text-xs mt-1.5 ml-1">İkon kutusuna emoji (örn. 🥙), yanındaki kutulara ürün adı ve fiyatını yazın.</p>
+        </div>
+
+        <!-- İşletme & Bildirim -->
+        <div class="pt-2 border-t border-dark-700/40">
+          <p class="text-sm font-semibold text-dark-300 mb-3">🏪 İşletme & Bildirim</p>
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-dark-400 mb-1.5">İşletme Adı</label>
+              <input id="ayar-isletme-adi" type="text" maxlength="40" placeholder="Örn: Abdulsamet Fırın"
+                class="w-full px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-dark-400 mb-1.5">Sahip Telefonu (kritik stok uyarısı için)</label>
+              <input id="ayar-sahip-telefon" type="tel" maxlength="13" placeholder="05XX XXX XX XX"
+                class="w-full px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+              <p class="text-dark-500 text-xs mt-1">Malzeme kritik seviyeye inince bu numaraya WhatsApp'tan uyarı gider.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-dark-400 mb-1.5">Ort. Hazırlık (dakika)</label>
+                <input id="ayar-hazirlik-dk" type="number" min="1" max="600" step="1"
+                  class="w-full px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+              </div>
+              <div class="flex flex-col justify-end gap-2">
+                <label class="flex items-center gap-2 cursor-pointer text-sm text-dark-300">
+                  <input id="ayar-kritik-uyari" type="checkbox" class="w-4 h-4 accent-fire-500" /> Kritik stok uyarısı
+                </label>
+                <label class="flex items-center gap-2 cursor-pointer text-sm text-dark-300">
+                  <input id="ayar-oto-cevap" type="checkbox" class="w-4 h-4 accent-fire-500" /> Otomatik cevap robotu
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mesaj Şablonu -->
+        <div class="pt-2 border-t border-dark-700/40">
+          <p class="text-sm font-semibold text-dark-300 mb-2">💬 WhatsApp Mesaj Şablonu</p>
+          <textarea id="ayar-mesaj-sablonu" rows="4" maxlength="1200"
+            class="w-full px-3 py-2.5 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-fire-500/50"></textarea>
+          <p class="text-dark-500 text-xs mt-1.5">Kullanabileceğiniz alanlar: <b>{musteri}</b>, <b>{adet}</b>, <b>{urun}</b>, <b>{tutar}</b>, <b>{isletme}</b></p>
+        </div>
+
+        <!-- Kullanıcılar (yönetici) -->
+        <div id="ayar-kullanicilar-kutu" class="pt-2 border-t border-dark-700/40 hidden">
+          <p class="text-sm font-semibold text-dark-300 mb-2">🔐 Kullanıcılar & Roller</p>
+          <p class="text-dark-500 text-xs mb-3">Kullanıcı eklerseniz giriş ekranında kullanıcı adı istenir. <b>personel</b> rolü finans/ayar/yedek bölümlerine erişemez.</p>
+          <div id="ayar-kullanicilar-list" class="space-y-2 mb-3"></div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="ayar-yeni-kullanici" type="text" maxlength="30" placeholder="Kullanıcı adı"
+              class="col-span-2 sm:col-span-1 px-3 py-2 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+            <input id="ayar-yeni-sifre" type="password" maxlength="60" placeholder="Şifre"
+              class="col-span-2 sm:col-span-1 px-3 py-2 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+            <select id="ayar-yeni-rol" class="col-span-2 sm:col-span-1 px-3 py-2 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-fire-500/50 cursor-pointer">
+              <option value="personel">Personel</option>
+              <option value="admin">Yönetici</option>
+            </select>
+            <button type="button" onclick="kullaniciEkle()" class="col-span-2 sm:col-span-1 btn-press px-3 py-2 bg-fire-600 hover:bg-fire-500 text-white text-sm font-bold rounded-lg transition-all">+ Kullanıcı Ekle</button>
+          </div>
+        </div>
+
+        <!-- Yedek & Veri (yönetici) -->
+        <div id="ayar-yedek-kutu" class="pt-2 border-t border-dark-700/40 hidden">
+          <p class="text-sm font-semibold text-dark-300 mb-2">💾 Yedek & Veri</p>
+          <div class="flex items-center gap-2 flex-wrap mb-3">
+            <button type="button" onclick="yedekAl()" class="btn-press px-3 py-2 bg-emerald-600/80 hover:bg-emerald-600 text-white text-xs font-bold rounded-lg transition-all">💾 Şimdi Yedek Al</button>
+            <label class="btn-press px-3 py-2 bg-dark-700 hover:bg-dark-600 text-gray-200 text-xs font-semibold rounded-lg cursor-pointer">
+              ♻️ Yedekten Geri Yükle
+              <input type="file" id="yedek-dosya" accept=".db" class="hidden" onchange="yedekYukle(this)" />
+            </label>
+            <button type="button" onclick="csvIndir('siparisler')" class="btn-press px-3 py-2 bg-dark-700 hover:bg-dark-600 text-gray-200 text-xs font-semibold rounded-lg">⬇️ Siparişler (CSV)</button>
+          </div>
+          <div id="ayar-yedek-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- İşlem geçmişi (yönetici) -->
+        <div id="ayar-log-kutu" class="pt-2 border-t border-dark-700/40 hidden">
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-sm font-semibold text-dark-300">📜 Son İşlemler</p>
+            <button type="button" onclick="mesajlariGoster()" class="text-dark-400 hover:text-fire-400 text-xs underline">Mesaj geçmişini gör</button>
+          </div>
+          <div id="ayar-log-list" class="space-y-1.5 max-h-44 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="p-5 border-t border-dark-700/40 flex items-center justify-end gap-3 sticky bottom-0 bg-dark-900">
+        <button onclick="ayarModalKapat()" class="btn-press px-5 py-2.5 bg-dark-800 hover:bg-dark-700 text-gray-300 font-semibold rounded-xl transition-all">
+          Vazgeç
+        </button>
+        <button onclick="ayarlariKaydet()" class="btn-press px-6 py-2.5 bg-gradient-to-r from-fire-600 to-fire-700 hover:from-fire-500 hover:to-fire-600 text-white font-bold rounded-xl shadow-lg shadow-fire-600/25 transition-all">
+          Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+

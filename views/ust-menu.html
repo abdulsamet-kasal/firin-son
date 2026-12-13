@@ -1,0 +1,92 @@
+<!-- Bu ekranın davranışı public/js içinde → 05-oturum (switchTab) -->
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-dark-950 via-dark-900 to-dark-950 border-b border-dark-700/50 sticky top-0 z-40 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 py-4">
+      <div class="flex items-center justify-between flex-wrap gap-3">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 bg-gradient-to-br from-fire-500 to-fire-700 rounded-xl flex items-center justify-center text-2xl shadow-lg shadow-fire-500/20">🔥</div>
+          <div>
+            <h1 class="text-2xl font-bold glow-text bg-gradient-to-r from-fire-400 to-fire-600 bg-clip-text text-transparent">
+              Emanet Takip Sistemi
+            </h1>
+            <p class="text-dark-400 text-sm font-medium">Lahmacun & Pide Sipariş Yönetimi</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <!-- Masaüstü bildirimi -->
+          <button id="btn-bildirim" onclick="bildirimDurumunuDegistir()"
+            class="btn-press items-center gap-2 px-3 py-2 bg-dark-800 hover:bg-dark-700 border border-dark-700/50
+                   text-dark-400 font-semibold rounded-xl transition-all duration-200 text-sm" title="Masaüstü bildirimleri">
+            🔔
+          </button>
+
+          <!-- Ayarlar -->
+          <button id="btn-ayarlar" onclick="ayarModalAc()"
+            class="btn-press items-center gap-2 px-3 py-2 bg-dark-800 hover:bg-dark-700 border border-dark-700/50
+                   text-dark-300 font-semibold rounded-xl transition-all duration-200 text-sm" title="Ayarlar (Fiyat / Ürünler)">
+            ⚙️
+          </button>
+
+          <!-- WhatsApp Durum Badge -->
+          <div id="wa-badge" class="flex items-center gap-2 bg-dark-800 border border-dark-700/50 px-3 py-2 rounded-xl cursor-pointer" onclick="waBadgeTikla()" title="WhatsApp Durumu">
+            <div id="wa-badge-dot" class="w-2.5 h-2.5 bg-dark-500 rounded-full"></div>
+            <span id="wa-badge-text" class="text-dark-400 text-sm font-medium">WA Bağlanıyor</span>
+          </div>
+
+          <!-- WhatsApp Bağlantıyı Kes Butonu -->
+          <button id="btn-wa-logout" onclick="whatsappOturumuKapat()"
+            class="hidden btn-press items-center gap-2 px-3 py-2 bg-red-600/20 hover:bg-red-600/30 border border-red-500/30
+                   text-red-400 font-bold rounded-xl transition-all duration-200 text-sm" title="WhatsApp Bağlantısını Kes">
+            🔌 Bağlantıyı Kes
+          </button>
+
+          <!-- Session -->
+          <div id="session-indicator" class="hidden items-center gap-2 bg-emerald-600/10 border border-emerald-500/20 px-3 py-2 rounded-xl">
+            <div class="w-2.5 h-2.5 bg-emerald-400 rounded-full live-pulse"></div>
+            <span class="text-emerald-400 font-semibold text-sm">AKTİF</span>
+            <span id="session-start-time" class="text-dark-400 text-xs ml-1"></span>
+          </div>
+
+          <div id="clock" class="text-dark-300 text-lg font-mono bg-dark-900/80 px-3 py-2 rounded-xl border border-dark-700/30"></div>
+
+          <div class="bg-fire-600/20 text-fire-400 px-3 py-2 rounded-xl border border-fire-500/20 font-bold text-lg">
+            <span id="active-count">0</span> Aktif
+          </div>
+
+          <button id="btn-gun-durdur" onclick="gunuDurdur()"
+            class="hidden btn-press items-center gap-2 px-4 py-2.5 bg-red-600/20 hover:bg-red-600/30 border border-red-500/30
+                   text-red-400 font-bold rounded-xl transition-all duration-200 text-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z"/>
+            </svg>
+            DURDUR
+          </button>
+        </div>
+      </div>
+
+      <div class="flex gap-1 mt-4 flex-wrap">
+        <button id="tab-main" onclick="switchTab('main')"
+                class="tab-active px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 bg-dark-800 text-fire-400 hover:bg-dark-700">
+          📋 Siparişler
+        </button>
+        <button id="tab-report" onclick="switchTab('report')"
+                class="px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-dark-400 hover:bg-dark-800 hover:text-dark-200">
+          📊 Günlük Rapor
+        </button>
+        <button id="tab-stok" onclick="switchTab('stok')"
+                class="px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-dark-400 hover:bg-dark-800 hover:text-dark-200">
+          📦 Stok
+        </button>
+        <button id="tab-kasa" onclick="switchTab('kasa')"
+                class="px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-dark-400 hover:bg-dark-800 hover:text-dark-200">
+          💰 Gelir / Gider
+        </button>
+        <button id="tab-karlilik" onclick="switchTab('karlilik')"
+                class="px-6 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 text-dark-400 hover:bg-dark-800 hover:text-dark-200">
+          📈 Kârlılık
+        </button>
+      </div>
+    </div>
+  </header>
+

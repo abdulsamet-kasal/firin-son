@@ -1,0 +1,99 @@
+<!-- Bu ekranın davranışı public/js içinde → 13-karlilik, 14-disa-aktar -->
+    <!-- ═══ KÂRLILIK TAB ═══ -->
+    <div id="panel-karlilik" class="hidden">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 bg-fire-500/10 rounded-xl flex items-center justify-center text-xl">📈</div>
+          <div>
+            <h2 class="text-xl font-bold text-gray-100">Kârlılık & Analiz</h2>
+            <p id="karlilik-tarih" class="text-dark-400 text-sm"></p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <button onclick="detayliPdfIndir('karlilik')" class="btn-press px-3 py-2 bg-gradient-to-r from-fire-600 to-fire-700 hover:from-fire-500 hover:to-fire-600 text-white text-xs font-bold rounded-xl shadow-lg shadow-fire-600/20">📄 Detaylı PDF</button>
+          <button onclick="detayliCsvIndir('karlilik')" class="btn-press px-3 py-2 bg-emerald-600/80 hover:bg-emerald-600 text-white text-xs font-bold rounded-xl">⬇️ Detaylı Rapor (CSV)</button>
+          <button onclick="csvIndir('karlilik')" class="btn-press px-3 py-2 bg-dark-800 hover:bg-dark-700 border border-dark-700/50 text-dark-300 text-xs font-semibold rounded-xl">⬇️ Kârlılık (CSV)</button>
+          <button id="btn-stok-csv" onclick="csvIndir('stok')" class="btn-press px-3 py-2 bg-dark-800 hover:bg-dark-700 border border-dark-700/50 text-dark-300 text-xs font-semibold rounded-xl">⬇️ Stok (CSV)</button>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap mb-6 bg-dark-900/60 border border-dark-700/40 rounded-xl p-3">
+        <button onclick="karlilikHizli('bugun')" class="btn-press px-4 py-2 bg-fire-600/20 hover:bg-fire-600/30 border border-fire-500/30 text-fire-400 font-bold rounded-lg text-sm transition-all">Bugün</button>
+        <button onclick="karlilikHizli('ay')" class="btn-press px-4 py-2 bg-dark-700 hover:bg-dark-600 text-gray-200 font-semibold rounded-lg text-sm transition-all">Bu Ay</button>
+        <span class="text-dark-500 text-sm mx-1">veya:</span>
+        <input type="date" id="karlilik-baslangic" class="px-3 py-2 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+        <span class="text-dark-500">–</span>
+        <input type="date" id="karlilik-bitis" class="px-3 py-2 bg-dark-800 border border-dark-600/50 rounded-lg text-gray-100 text-sm focus:outline-none focus:ring-2 focus:ring-fire-500/50" />
+        <button onclick="karlilikYukle()" class="btn-press px-4 py-2 bg-dark-700 hover:bg-dark-600 text-gray-200 font-semibold rounded-lg text-sm transition-all">Getir</button>
+      </div>
+
+      <div id="kar-uyari-stok-kapali" class="hidden mb-4 bg-amber-500/10 border border-amber-500/30 rounded-xl px-4 py-3 text-amber-300 text-sm">
+        ⚠️ Stok takibi kapalı olduğu için ürün maliyeti ve brüt kâr hesaplanmıyor. Raporlarda yalnızca ciro ve giderler yer alır. Açmak için: <b>Ayarlar → Stok takibi</b>.
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-5 text-center">
+          <div class="text-3xl font-black text-fire-400" id="kar-ciro">0 ₺</div>
+          <div class="text-dark-400 text-sm font-semibold mt-1">Ciro</div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-5 text-center">
+          <div class="text-3xl font-black text-amber-400" id="kar-maliyet">0 ₺</div>
+          <div class="text-dark-400 text-sm font-semibold mt-1">İç Maliyet</div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-emerald-500/30 p-5 text-center">
+          <div class="text-3xl font-black text-emerald-400" id="kar-kar">0 ₺</div>
+          <div class="text-dark-400 text-sm font-semibold mt-1">Brüt Kâr</div>
+        </div>
+        <div class="bg-gradient-to-br from-fire-600/20 to-fire-700/10 rounded-2xl border border-fire-500/30 p-5 text-center">
+          <div class="text-3xl font-black text-fire-300" id="kar-marj">0%</div>
+          <div class="text-fire-400/70 text-sm font-semibold mt-1">Kâr Marjı</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-4 text-center">
+          <div class="text-2xl font-black text-fire-400" id="kar-tahsil">0 ₺</div>
+          <div class="text-dark-400 text-xs font-semibold mt-1">Tahsil Edilen</div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-4 text-center">
+          <div class="text-2xl font-black text-amber-400" id="kar-bekleyen">0 ₺</div>
+          <div class="text-dark-400 text-xs font-semibold mt-1">Bekleyen Ödeme</div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-4 text-center">
+          <div class="text-2xl font-black text-rose-400" id="kar-gider">0 ₺</div>
+          <div class="text-dark-400 text-xs font-semibold mt-1">Diğer Giderler</div>
+          <div class="text-dark-500 text-[10px] mt-0.5" id="kar-gider-toplam">Toplam gider: 0 ₺</div>
+        </div>
+        <div class="bg-gradient-to-br from-emerald-600/20 to-emerald-700/10 rounded-2xl border border-emerald-500/30 p-4 text-center">
+          <div class="text-2xl font-black text-emerald-300" id="kar-net">0 ₺</div>
+          <div class="text-emerald-400/70 text-xs font-semibold mt-1">Net Kâr / Zarar</div>
+          <div class="text-dark-500 text-[10px] mt-0.5" id="kar-net-marj">Net marj: 0%</div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-4 text-center">
+          <div class="text-2xl font-black text-gray-200" id="kar-ortalama-sepet">0 ₺</div>
+          <div class="text-dark-400 text-xs font-semibold mt-1">Ortalama Sepet</div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-4 text-center">
+          <div class="text-2xl font-black text-fire-300" id="kar-siparis-adet">0</div>
+          <div class="text-dark-400 text-xs font-semibold mt-1">Sipariş / Adet</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-6">
+          <h3 class="text-lg font-bold text-gray-100 mb-1 flex items-center gap-2"><span>🏆</span> Ürün Bazlı Kârlılık</h3>
+          <p class="text-dark-500 text-xs mb-4">Maliyet, reçetedeki malzeme alış fiyatlarından hesaplanır. Stok sekmesinden güncelleyebilirsiniz.</p>
+          <div id="kar-urun-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+        <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-6">
+          <h3 class="text-lg font-bold text-gray-100 mb-4 flex items-center gap-2"><span>👥</span> En Çok Alışveriş Yapanlar</h3>
+          <div id="kar-musteri-list" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+
+      <div class="bg-dark-900/80 rounded-2xl border border-dark-700/40 p-6">
+        <h3 class="text-lg font-bold text-gray-100 mb-4 flex items-center gap-2"><span>⏰</span> Saatlik Yoğunluk</h3>
+        <div id="kar-saatlik" class="flex items-end gap-1 h-40 overflow-x-auto pb-2"></div>
+        <div class="text-dark-500 text-xs mt-2">Siparişlerin fırından çıktığı saatlere göre dağılım. Yoğun saatleri görüp hazırlığınızı planlayın.</div>
+      </div>
+    </div>

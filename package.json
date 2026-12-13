@@ -1,0 +1,22 @@
+{
+  "name": "emanet-lahmacun-takip",
+  "version": "1.0.0",
+  "description": "Emanet Lahmacun/Pide Takip ve WhatsApp Bildirim Sistemi",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run-tests.mjs",
+    "stil": "tailwindcss -o public/stil.css --minify",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "pdfmake": "^0.2.20",
+    "qrcode": "^1.5.4",
+    "sql.js": "^1.11.0",
+    "whatsapp-web.js": "^1.26.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}
